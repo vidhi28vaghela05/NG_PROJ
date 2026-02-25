@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Cyber Noir Theme Properties */
+:root {
+  --bg-charcoal: #0F0F12;
+  --bg-black: #050505;
+  
+  --neon-cyan: #00F0FF;
+  --neon-cyan-glow: rgba(0, 240, 255, 0.4);
+  
+  --neon-pink: #FF2DE6;
+  --neon-pink-glow: rgba(255, 45, 230, 0.4);
+  
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-blur: blur(14px);
+  
+  --text-main: #FFFFFF;
+  --text-muting: rgba(255, 255, 255, 0.5);
+  
+  --time-page: 300ms;
+  --time-card: 220ms;
+  --time-hover: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-charcoal);
+  background-image: radial-gradient(circle at 15% 10vh, rgba(0,240,255,0.05) 0%, transparent 40%),
+                    radial-gradient(circle at 85% 90vh, rgba(255,45,230,0.05) 0%, transparent 40%);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base Typographic Resets for Theme */
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+p { font-weight: 400; margin: 0; }
+a { text-decoration: none; }
+button { font-family: 'Inter', sans-serif; cursor: pointer; }
+
+/* Global Input Text Color Fix */
+input, select, textarea {
+  color: #ffffff;
+  background-color: rgba(20, 20, 25, 0.8);
+  font-family: 'Inter', sans-serif;
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}

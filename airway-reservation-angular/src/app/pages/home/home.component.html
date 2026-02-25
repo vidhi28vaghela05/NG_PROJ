@@ -1,0 +1,242 @@
+<!-- Cinematic Hero -->
+<div class="hero">
+    <div class="hero-bg"></div>
+    <p class="subheading">Access Global Grid</p>
+    <h1>Engage Trajectory</h1>
+    <div class="hero-buttons">
+        <a routerLink="/about">
+            <button class="btn-outline">Network Intel</button>
+        </a>
+        <a routerLink="/contact">
+            <button class="btn-outline"
+                style="border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan-glow);">Initial
+                Contact</button>
+        </a>
+    </div>
+</div>
+
+<!-- Centered Glass Search Card -->
+<div class="search-container-wrap">
+    <div class="search-glass">
+        <div class="input-box">
+            <span class="input-label">Terminal Alpha</span>
+            <div class="input-field-wrap">
+                <input list="homeOriginList" name="origin" class="input-field" placeholder="--Origin Node--"
+                    [(ngModel)]="searchData.origin">
+                <datalist id="homeOriginList">
+                    @for (origin of uniqueOrigins(); track origin) {
+                    <option [value]="origin"></option>
+                    }
+                </datalist>
+            </div>
+        </div>
+
+        <div class="input-box">
+            <span class="input-label">Terminal Omega</span>
+            <div class="input-field-wrap">
+                <input list="homeDestList" name="destination" class="input-field" placeholder="--Destination Node--"
+                    [(ngModel)]="searchData.destination">
+                <datalist id="homeDestList">
+                    @for (dest of uniqueDestinations(); track dest) {
+                    <option [value]="dest"></option>
+                    }
+                </datalist>
+            </div>
+        </div>
+
+        <div class="input-box">
+            <span class="input-label">Cycle Range</span>
+            <div class="input-field-wrap">
+                <input type="date" class="input-field" name="date" [(ngModel)]="searchData.date" />
+            </div>
+        </div>
+
+        <button class="btn-cta" (click)="handleSearch()">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z" />
+            </svg>
+            Scan
+        </button>
+    </div>
+</div>
+
+<!-- Features Section (Cyber Noir styled) -->
+<section class="features-section">
+    <div class="feature-card">
+        <div class="icon-circle">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                <path
+                    d="M12,2C15.86,2 19,5.14 19,9C19,14.25 12,22 12,22C12,22 5,14.25 5,9C5,5.14 8.14,2 12,2M12,6.5A2.5,2.5 0 0,0 9.5,9A2.5,2.5 0 0,0 12,11.5A2.5,2.5 0 0,0 14.5,9A2.5,2.5 0 0,0 12,6.5Z" />
+            </svg>
+        </div>
+        <h3>Rapid Sync</h3>
+        <p>Interface with the grid to select coordinates and process transactions at lightspeed.</p>
+    </div>
+    <div class="feature-card">
+        <div class="icon-circle">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                <path
+                    d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20C7.58,20 4,16.42 4,12C4,7.58 7.58,4 12,4C16.42,4 20,7.58 20,12C20,16.42 16.42,20 12,20M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6Z" />
+            </svg>
+        </div>
+        <h3>Global Coverage</h3>
+        <p>Connecting all major orbital nodes and terrestrial hubs. Enter the void.</p>
+    </div>
+    <div class="feature-card">
+        <div class="icon-circle">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                <path
+                    d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,19.93C7.05,19.43 4,16.05 4,12C4,7.95 7.05,4.57 11,4.07V19.93M13,4.07C16.95,4.57 20,7.95 20,12C20,16.05 16.95,19.43 13,19.93V4.07Z" />
+            </svg>
+        </div>
+        <h3>24/7 Diagnostics</h3>
+        <p>Constant monitoring of system anomalies to assist your transit cycle.</p>
+    </div>
+</section>
+
+<!-- Upcoming Flights (Two Column Grid) -->
+<div class="upcoming-flights-section">
+    <h2 class="section-heading">Scheduled Dispatches</h2>
+    <div class="results-grid">
+        <!-- Card 1 -->
+        <div class="flight-card">
+            <div class="status-chip">Confirmed</div>
+            <div class="route">
+                <div class="city">
+                    <h2>JFK</h2>
+                    <span class="micro">New York</span>
+                </div>
+                <div class="flight-path">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M22,16V14L13,9V3.5C13,2.67 12.33,2 11.5,2C10.67,2 10,2.67 10,3.5V9L1,14V16L10,13.5V19L8,20.5V22L11.5,21L15,22V20.5L13,19V13.5L22,16Z" />
+                    </svg>
+                </div>
+                <div class="city" style="text-align: right;">
+                    <h2>LHR</h2>
+                    <span class="micro">London</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Cycle</span>
+                        <span class="meta-val">2025.08.20</span>
+                    </div>
+                </div>
+                <div class="price-highlight">7h 30m</div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flight-card">
+            <div class="status-chip pink-chip">High Priority</div>
+            <div class="route">
+                <div class="city">
+                    <h2>CDG</h2>
+                    <span class="micro">Paris</span>
+                </div>
+                <div class="flight-path">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M22,16V14L13,9V3.5C13,2.67 12.33,2 11.5,2C10.67,2 10,2.67 10,3.5V9L1,14V16L10,13.5V19L8,20.5V22L11.5,21L15,22V20.5L13,19V13.5L22,16Z" />
+                    </svg>
+                </div>
+                <div class="city" style="text-align: right;">
+                    <h2>NRT</h2>
+                    <span class="micro">Tokyo</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Cycle</span>
+                        <span class="meta-val">2025.08.22</span>
+                    </div>
+                </div>
+                <div class="price-highlight">12h 15m</div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flight-card">
+            <div class="status-chip">Standard</div>
+            <div class="route">
+                <div class="city">
+                    <h2>DXB</h2>
+                    <span class="micro">Dubai</span>
+                </div>
+                <div class="flight-path">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M22,16V14L13,9V3.5C13,2.67 12.33,2 11.5,2C10.67,2 10,2.67 10,3.5V9L1,14V16L10,13.5V19L8,20.5V22L11.5,21L15,22V20.5L13,19V13.5L22,16Z" />
+                    </svg>
+                </div>
+                <div class="city" style="text-align: right;">
+                    <h2>SYD</h2>
+                    <span class="micro">Sydney</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Cycle</span>
+                        <span class="meta-val">2025.08.25</span>
+                    </div>
+                </div>
+                <div class="price-highlight">14h 50m</div>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flight-card">
+            <div class="status-chip pink-chip">Express</div>
+            <div class="route">
+                <div class="city">
+                    <h2>LAX</h2>
+                    <span class="micro">L.A.</span>
+                </div>
+                <div class="flight-path">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M22,16V14L13,9V3.5C13,2.67 12.33,2 11.5,2C10.67,2 10,2.67 10,3.5V9L1,14V16L10,13.5V19L8,20.5V22L11.5,21L15,22V20.5L13,19V13.5L22,16Z" />
+                    </svg>
+                </div>
+                <div class="city" style="text-align: right;">
+                    <h2>ORD</h2>
+                    <span class="micro">Chicago</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Cycle</span>
+                        <span class="meta-val">2025.08.30</span>
+                    </div>
+                </div>
+                <div class="price-highlight">4h 00m</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- About Section -->
+<section class="about-section">
+    <div class="about-container">
+        <div class="about-content">
+            <h2 class="section-heading">Entity Profiling: Aether Corp</h2>
+            <p>
+                Aether Corp is an independent functioning subsidiary of the unified orbital transit authority.
+            </p>
+            <p>
+                First initializing grid operations in 2077, we have processed over 50,000 entities across terrestrial
+                and orbital nodes. Our processing algorithms dynamically route you avoiding static delays and
+                atmospheric interference.
+            </p>
+            <a routerLink="/about">
+                <button class="btn-cta" style="margin-top: 24px; display: inline-flex;">Initiate Deep Scan</button>
+            </a>
+        </div>
+    </div>
+</section>

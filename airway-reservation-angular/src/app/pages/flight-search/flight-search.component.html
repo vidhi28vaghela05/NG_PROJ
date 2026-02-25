@@ -1,0 +1,344 @@
+<div class="flight-search-container">
+    <div class="search-glass-panel">
+        <h2 class="section-heading" style="text-align: center; margin-bottom: 24px;">Global Flight Network</h2>
+
+        <div class="search-grid">
+            <div class="input-box">
+                <span class="input-label">Origin Node</span>
+                <div class="input-field-wrap">
+                    <input list="flightOriginList" type="text" class="input-field" name="origin"
+                        [(ngModel)]="searchParams.origin" placeholder="Departure city" />
+                    <datalist id="flightOriginList">
+                        @for (origin of uniqueOrigins(); track origin) {
+                        <option [value]="origin"></option>
+                        }
+                    </datalist>
+                </div>
+            </div>
+
+            <div class="input-box">
+                <span class="input-label">Destination Node</span>
+                <div class="input-field-wrap">
+                    <input list="flightDestList" type="text" class="input-field" name="destination"
+                        [(ngModel)]="searchParams.destination" placeholder="Destination city" />
+                    <datalist id="flightDestList">
+                        @for (dest of uniqueDestinations(); track dest) {
+                        <option [value]="dest"></option>
+                        }
+                    </datalist>
+                </div>
+            </div>
+
+            <div class="input-box">
+                <span class="input-label">Departure Cycle</span>
+                <div class="input-field-wrap">
+                    <input type="date" class="input-field" name="date" [(ngModel)]="searchParams.date" />
+                </div>
+            </div>
+
+            <div class="input-box">
+                <span class="input-label">Entities</span>
+                <div class="input-field-wrap">
+                    <select class="input-field" name="passengers" [(ngModel)]="searchParams.passengers">
+                        @for (num of passengersOptions; track num) {
+                        <option [value]="num">{{ num }}</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; margin-top: 24px;">
+            <button class="btn-cta" (click)="handleSearch()" [disabled]="loading()">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z" />
+                </svg>
+                {{ loading() ? 'Scanning...' : 'Initiate Scan' }}
+            </button>
+        </div>
+    </div>
+
+    @if (error()) {
+    <div class="cyber-alert error-message">
+        {{ error() }}
+    </div>
+    }
+
+    @if (hasNoMatches()) {
+    <div class="cyber-alert info-message">
+        No trajectories found matching parameters. Adjust coordinates or view all active routes below.
+    </div>
+    }
+
+    @if (bookingSuccess()) {
+    <div class="cyber-alert success-message">
+        {{ bookingSuccess() }}
+    </div>
+    }
+
+    <div class="results-section">
+        <h3 class="section-heading" style="margin-top: 40px; margin-bottom: 24px;">
+            {{ (searchParams.origin || searchParams.destination || searchParams.date) ? 'Scan Results' : 'Active Grid
+            Routes' }}
+        </h3>
+
+        @if (loading()) {
+        <div class="loading-message">
+            <div class="cyber-spinner"></div>
+            <p>Scanning network...</p>
+        </div>
+        } @else if (flights().length === 0) {
+        <div class="no-flights">
+            <p>No active routes on the grid. Modify scan parameters.</p>
+        </div>
+        } @else {
+        <div class="flights-grid">
+            @for (flight of flights(); track flight._id; let i = $index) {
+            <div class="flight-card reveal-card" [style.animation-delay]="(i * 0.1) + 's'">
+
+                <div class="status-chip" [class.pink-chip]="flight.seatsAvailable <= 5">
+                    {{ flight.seatsAvailable <= 5 ? 'Critical Capacity' : 'Available' }} </div>
+
+                        <div class="route">
+                            <div class="city">
+                                <h2>{{ flight.origin | uppercase }}</h2>
+                                <span class="micro">{{ flight.origin }}</span>
+                            </div>
+                            <div class="flight-path">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M22,16V14L13,9V3.5C13,2.67 12.33,2 11.5,2C10.67,2 10,2.67 10,3.5V9L1,14V16L10,13.5V19L8,20.5V22L11.5,21L15,22V20.5L13,19V13.5L22,16Z" />
+                                </svg>
+                            </div>
+                            <div class="city" style="text-align: right;">
+                                <h2>{{ flight.destination | uppercase }}</h2>
+                                <span class="micro">{{ flight.destination }}</span>
+                            </div>
+                        </div>
+
+                        <div class="meta-stats">
+                            <div class="meta-col">
+                                <span class="meta-label">ID / Carrier</span>
+                                <span class="meta-val">{{ flight.flightNumber }}</span>
+                            </div>
+                            <div class="meta-col">
+                                <span class="meta-label">Depart</span>
+                                <span class="meta-val">{{ flight.departureTime | date:'shortTime' }}</span>
+                            </div>
+                            <div class="meta-col">
+                                <span class="meta-label">Arrival</span>
+                                <span class="meta-val">{{ flight.arrivalTime | date:'shortTime' }}</span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="price-highlight">${{ flight.price }}</div>
+
+                            <div class="flight-actions">
+                                @if (auth.user()) {
+                                <button class="btn-cta book-btn" (click)="openBookingModal(flight)"
+                                    [disabled]="flight.seatsAvailable === 0">
+                                    {{ flight.seatsAvailable === 0 ? 'Depleted' : 'Secure Transit' }}
+                                </button>
+                                } @else {
+                                <button class="btn-outline login-btn" routerLink="/login">
+                                    Authenticate to Book
+                                </button>
+                                }
+                            </div>
+                        </div>
+                </div>
+                }
+            </div>
+            }
+        </div>
+
+        <!-- Booking Modal -->
+        @if (selectedFlight()) {
+        <div class="cyber-modal-overlay" (click)="closeBookingModal()">
+            <div class="cyber-modal" (click)="$event.stopPropagation()">
+                <div class="modal-header">
+                    <h3>Transit Authorization: {{ selectedFlight().flightNumber }}</h3>
+                    <button class="close-btn" (click)="closeBookingModal()">×</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="meta-stats"
+                        style="margin-bottom: 24px; padding: 16px; background: rgba(0,0,0,0.5); border-radius: 8px;">
+                        <div class="meta-col">
+                            <span class="meta-label">Route</span>
+                            <span class="meta-val">{{ selectedFlight().origin }} → {{ selectedFlight().destination
+                                }}</span>
+                        </div>
+                        <div class="meta-col">
+                            <span class="meta-label">Departure</span>
+                            <span class="meta-val">{{ selectedFlight().departureTime | date:'medium' }}</span>
+                        </div>
+                        <div class="meta-col">
+                            <span class="meta-label">Unit Cost</span>
+                            <span class="meta-val">${{ selectedFlight().price }}</span>
+                        </div>
+                    </div>
+
+                    <div class="input-box" style="margin-bottom: 24px;">
+                        <span class="input-label">Entities Required</span>
+                        <div class="input-field-wrap">
+                            <select class="input-field" [(ngModel)]="bookingSeats">
+                                @for (num of getSeatArray(selectedFlight().seatsAvailable); track num) {
+                                <option [value]="num">{{ num }}</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="total-price-box">
+                        Total Credit Transfer: <span class="price-highlight">${{ selectedFlight().price * bookingSeats
+                            }}</span>
+                    </div>
+
+                    <div class="modal-actions" style="display: flex; gap: 16px; margin-top: 24px;">
+                        <button class="btn-cta confirm-btn" style="flex: 1;" (click)="handleBooking()"
+                            [disabled]="bookingLoading()">
+                            {{ bookingLoading() ? 'Processing...' : 'Confirm Authorization' }}
+                        </button>
+                        <button class="btn-outline cancel-btn" style="flex: 1;" (click)="closeBookingModal()">
+                            Abort
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+
+        <!-- Payment Modal -->
+        @if (showPayment() && lastBooking()) {
+        <div class="cyber-modal-overlay" (click)="!paymentLoading() && (showPayment.set(false))">
+            <div class="cyber-modal payment-modal" (click)="$event.stopPropagation()">
+                <div class="modal-header">
+                    <h3>Initialize Payment Stream</h3>
+                    <button class="close-btn" [disabled]="paymentLoading()" (click)="showPayment.set(false)">×</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="meta-stats"
+                        style="margin-bottom: 24px; padding: 16px; background: rgba(0,0,0,0.5); border-radius: 8px;">
+                        <div class="meta-col">
+                            <span class="meta-label">Transaction ID</span>
+                            <span class="meta-val">{{ lastBooking()._id | slice:-6 }}</span>
+                        </div>
+                        <div class="meta-col">
+                            <span class="meta-label">Total Credits</span>
+                            <span class="price-highlight" style="font-size: 1.5rem;">${{ lastBooking().totalPrice
+                                }}</span>
+                        </div>
+                    </div>
+
+                    @if (paymentError()) {
+                    <div class="cyber-alert error-message">{{ paymentError() }}</div>
+                    }
+
+                    <div class="form-grid">
+                        <div class="input-box" style="grid-column: 1 / -1;">
+                            <span class="input-label">Credit Key (Card Number)</span>
+                            <div class="input-field-wrap">
+                                <input class="input-field" [(ngModel)]="paymentForm.cardNumber"
+                                    placeholder="0000 0000 0000 0000" />
+                            </div>
+                        </div>
+                        <div class="input-box" style="grid-column: 1 / -1;">
+                            <span class="input-label">Identity (Name on Card)</span>
+                            <div class="input-field-wrap">
+                                <input class="input-field" [(ngModel)]="paymentForm.cardholderName"
+                                    placeholder="Entity Name" />
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <span class="input-label">Exp. Cycle (MM)</span>
+                            <div class="input-field-wrap">
+                                <input class="input-field" [(ngModel)]="paymentForm.expiryMonth" placeholder="MM" />
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <span class="input-label">Exp. Year (YY)</span>
+                            <div class="input-field-wrap">
+                                <input class="input-field" [(ngModel)]="paymentForm.expiryYear" placeholder="YYYY" />
+                            </div>
+                        </div>
+                        <div class="input-box" style="grid-column: 1 / -1;">
+                            <span class="input-label">Protocol</span>
+                            <div class="input-field-wrap">
+                                <select class="input-field" [(ngModel)]="paymentForm.paymentMethod">
+                                    <option value="credit_card">Standard Credit</option>
+                                    <option value="debit_card">Direct Debit</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Billing Information -->
+                        <div class="input-box">
+                            <span class="input-label">Billing Identity</span>
+                            <div class="input-field-wrap">
+                                <input class="input-field" [(ngModel)]="paymentForm.billingAddress.name"
+                                    placeholder="Name">
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <span class="input-label">Billing Comms (Email)</span>
+                            <div class="input-field-wrap">
+                                <input class="input-field" [(ngModel)]="paymentForm.billingAddress.email"
+                                    placeholder="Email">
+                            </div>
+                        </div>
+                        <div class="input-box" style="grid-column: 1 / -1;">
+                            <span class="input-label">Sector Address</span>
+                            <div class="input-field-wrap">
+                                <input class="input-field" [(ngModel)]="paymentForm.billingAddress.address"
+                                    placeholder="Address" />
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <span class="input-label">City Node</span>
+                            <div class="input-field-wrap">
+                                <input class="input-field" [(ngModel)]="paymentForm.billingAddress.city"
+                                    placeholder="City">
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <span class="input-label">Zone/State</span>
+                            <div class="input-field-wrap">
+                                <input class="input-field" [(ngModel)]="paymentForm.billingAddress.state"
+                                    placeholder="State">
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <span class="input-label">ZIP Code</span>
+                            <div class="input-field-wrap">
+                                <input class="input-field" [(ngModel)]="paymentForm.billingAddress.zipCode"
+                                    placeholder="ZIP">
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <span class="input-label">Region Code</span>
+                            <div class="input-field-wrap">
+                                <input class="input-field" [(ngModel)]="paymentForm.billingAddress.country"
+                                    placeholder="Country">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions" style="display: flex; gap: 16px; margin-top: 32px;">
+                        <button class="btn-cta confirm-btn" style="flex: 1;" (click)="submitPayment()"
+                            [disabled]="paymentLoading()">
+                            {{ paymentLoading() ? 'Transmitting...' : 'Execute Transaction' }}
+                        </button>
+                        <button class="btn-outline cancel-btn" style="flex: 1;" (click)="showPayment.set(false)"
+                            [disabled]="paymentLoading()">
+                            Abort
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>

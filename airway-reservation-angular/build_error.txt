@@ -1,0 +1,30 @@
+[33m❯[39m Building...
+[32m✔[39m Building...
+Application bundle generation failed. [9.489 seconds] - 2026-02-24T15:22:04.750Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'handleReplySubmit' does not exist on type 'AdminDashboardComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/admin-dashboard/admin-dashboard.component.html:592:30:
+[37m      592 │             <form (ngSubmit)="[32mhandleReplySubmit[37m()">
+          ╵                               [32m~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component AdminDashboardComponent.
+
+    src/app/pages/admin-dashboard/admin-dashboard.component.ts:12:17:
+[37m      12 │     templateUrl: [32m'./admin-dashboard.component.html'[37m,
+         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'sendNewMessage' does not exist on type 'UserDashboardComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/user-dashboard/user-dashboard.component.html:220:42:
+[37m      220 │ ...           <form (ngSubmit)="[32msendNewMessage[37m()" class="chat-form">
+          ╵                                 [32m~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component UserDashboardComponent.
+
+    src/app/pages/user-dashboard/user-dashboard.component.ts:12:17:
+[37m      12 │     templateUrl: [32m'./user-dashboard.component.html'[37m,
+         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m

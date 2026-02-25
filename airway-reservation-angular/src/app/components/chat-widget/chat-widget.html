@@ -1,0 +1,76 @@
+<div class="chat-widget-wrapper" [class.open]="isOpen">
+    <!-- Launcher Button -->
+    <button class="chat-launcher" (click)="toggleChat()" *ngIf="!isOpen">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"></path>
+        </svg>
+    </button>
+
+    <!-- Chat Window -->
+    <div class="chat-window" *ngIf="isOpen">
+        <div class="chat-header">
+            <div class="header-info">
+                <h3>Support Chat</h3>
+                <p>We typically reply in a few minutes</p>
+            </div>
+            <button class="close-btn" (click)="toggleChat()">×</button>
+        </div>
+
+        <!-- Start Chat Form (for unauthenticated) -->
+        <div class="chat-body flex-center" *ngIf="!hasStartedChat">
+            <form (ngSubmit)="startChat()" class="start-form">
+                <p>Please introduce yourself before starting the chat.</p>
+                @if (error) {
+                <div class="error-msg">{{error}}</div>
+                }
+                <input type="text" [(ngModel)]="name" name="name" placeholder="Your Name" required>
+                <input type="email" [(ngModel)]="email" name="email" placeholder="Your Email" required>
+                <button type="submit">Start Chat</button>
+            </form>
+        </div>
+
+        <!-- Active Chat -->
+        <div class="chat-body active-chat" *ngIf="hasStartedChat">
+            <div class="widget-chat-history">
+                @if (messages.length === 0) {
+                <p class="empty-state">Send us a message and we'll reply as soon as possible.</p>
+                }
+                @for (msg of messages; track msg._id) {
+                <div class="chat-bubble chat-right">
+                    <div class="msg-content">
+                        <p>{{ msg.message }}</p>
+                        <span class="msg-time">{{ msg.createdAt | date:'shortTime' }}</span>
+                    </div>
+                </div>
+
+                @if (msg.replyMessage) {
+                <div class="chat-bubble chat-left">
+                    <div class="msg-content">
+                        <span class="msg-author">Admin</span>
+                        <p>{{ msg.replyMessage }}</p>
+                        <span class="msg-time">{{ msg.repliedAt | date:'shortTime' }}</span>
+                    </div>
+                </div>
+                }
+                }
+            </div>
+
+            <div class="chat-input-area">
+                @if (error) {
+                <div class="error-msg" style="margin-bottom: 5px;">{{error}}</div>
+                }
+                <form (ngSubmit)="sendMessage()" class="chat-form">
+                    <div class="chat-input-row">
+                        <textarea [(ngModel)]="messageText" name="messageText" placeholder="Write a message..." rows="1"
+                            required (keydown.enter)="onEnter($event)"></textarea>
+                        <button type="submit" [disabled]="loading || !messageText.trim()">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

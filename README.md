@@ -1,70 +1,186 @@
-# Getting Started with Create React App
+# Airway Reservation System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack airline reservation system built with React.js frontend and Node.js/Express backend with MongoDB database.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **User Authentication**: Login/Register with role-based access (User/Admin)
+- **Flight Search**: Search flights by origin, destination, and date
+- **Flight Booking**: Book flights with seat selection
+- **User Dashboard**: View profile and booking history
+- **Admin Dashboard**: Manage users, flights, and bookings
+- **Responsive Design**: Modern UI with mobile support
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Frontend**: React.js, React Router, CSS3
+- **Backend**: Node.js, Express.js
+- **Database**: MongoDB with Mongoose
+- **Authentication**: JWT tokens
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Prerequisites
 
-### `npm test`
+- Node.js (v14 or higher)
+- MongoDB (v4.4 or higher)
+- npm or yarn package manager
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Installation & Setup
 
-### `npm run build`
+### 1. Clone the repository
+```bash
+git clone <repository-url>
+cd airway-reservation
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 2. Install Frontend Dependencies
+```bash
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 3. Install Backend Dependencies
+```bash
+cd backend
+npm install
+cd ..
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 4. Create MongoDB Data Directory
+```bash
+mkdir data
+mkdir data\db
+```
 
-### `npm run eject`
+### 5. Environment Setup
+Ensure the backend `.env` file exists with:
+```
+MONGODB_URI=mongodb://localhost:27017/airway-reservation
+JWT_SECRET=mysecretkey123
+PORT=5000
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Running the Application
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Option 1: Run All Services Together (Recommended)
+```bash
+npm run dev
+```
+This will start:
+- MongoDB server (port 27017)
+- Backend server (port 5000)
+- Frontend development server (port 3000)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Option 2: Run Services Separately
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+**Start MongoDB:**
+```bash
+npm run start:db
+```
 
-## Learn More
+**Start Backend (in new terminal):**
+```bash
+npm run start:backend
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+**Start Frontend (in new terminal):**
+```bash
+npm start
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Access the Application
 
-### Code Splitting
+- **Frontend**: http://localhost:3000
+- **Backend API**: http://localhost:5000
+- **MongoDB**: mongodb://localhost:27017
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Default Admin Account
 
-### Analyzing the Bundle Size
+- **Email**: admin@airway.com
+- **Password**: admin123
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## API Endpoints
 
-### Making a Progressive Web App
+### Authentication
+- `POST /api/users/login` - User login
+- `POST /api/users` - User registration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Flights
+- `GET /api/flights` - Get all flights (with optional search params)
+- `POST /api/flights` - Create flight (Admin only)
+- `PUT /api/flights/:id` - Update flight (Admin only)
+- `DELETE /api/flights/:id` - Delete flight (Admin only)
 
-### Advanced Configuration
+### Bookings
+- `GET /api/bookings/my-bookings` - Get user's bookings
+- `POST /api/bookings` - Create booking
+- `DELETE /api/bookings/:id` - Cancel booking
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Users (Admin)
+- `GET /api/users` - Get all users
+- `PUT /api/users/:id` - Update user
+- `DELETE /api/users/:id` - Delete user
 
-### Deployment
+## Troubleshooting
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Common Issues
 
-### `npm run build` fails to minify
+1. **MongoDB Connection Error**
+   - Ensure MongoDB is installed and running
+   - Check if data directory exists: `data/db`
+   - Verify MongoDB URI in `.env` file
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+2. **Port Already in Use**
+   - Kill processes using ports 3000, 5000, or 27017
+   - Use different ports in configuration
+
+3. **Dependencies Issues**
+   - Delete `node_modules` and run `npm install` again
+   - Ensure Node.js version is compatible
+
+4. **Backend API Not Responding**
+   - Check if backend server is running on port 5000
+   - Verify proxy configuration in frontend `package.json`
+
+5. **Flight Search Not Working**
+   - Ensure backend is connected to MongoDB
+   - Check browser console for API errors
+   - Verify sample data is loaded
+
+### Reset Database
+To reset the database with fresh sample data:
+1. Stop all services
+2. Delete `data/db` folder
+3. Recreate: `mkdir data\db`
+4. Restart services: `npm run dev`
+
+## Project Structure
+
+```
+airway-reservation/
+├── public/                 # Static files
+├── src/                   # Frontend source
+│   ├── components/        # Reusable components
+│   ├── pages/            # Page components
+│   ├── context/          # React context
+│   └── assets/           # Images and static assets
+├── backend/              # Backend source
+│   ├── src/
+│   │   ├── config/       # Database configuration
+│   │   ├── middleware/   # Express middleware
+│   │   ├── models/       # MongoDB models
+│   │   └── routes/       # API routes
+│   └── index.js          # Server entry point
+├── data/                 # MongoDB data directory
+└── package.json          # Project dependencies
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.

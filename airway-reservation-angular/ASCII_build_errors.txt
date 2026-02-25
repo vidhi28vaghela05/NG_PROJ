@@ -1,0 +1,251 @@
+[33m???[39m Building...
+[32m???[39m Building...
+Application bundle generation failed. [4.526 seconds] - 2026-02-24T17:26:21.107Z
+
+node.exe : 
+[1m[31m[31mX [41
+;31m[[41;97mERROR[
+41;31m][0m 
+[1mTS7006: 
+Parameter 'm' 
+implicitly has an 
+'any' type.[0m 
+[1m[35m[plugin ang
+ular-compiler][0m
+At line:1 char:1
++ & "C:\Program File
+s\nodejs/node.exe" 
+"C:\Program Files\no
+dejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~
+    + CategoryInfo  
+            : NotS  
+  pecified: ([1m   
+ [31m[31mX...r    
+-compiler][0m:    
+String) [], Rem    
+oteException
+    + FullyQualifie 
+   dErrorId : Nati  
+  veCommandError
+ 
+
+    src/app/componen
+ts/navbar/navbar.com
+ponent.ts:86:42:
+[37m      86 ??? 
+... const count = me
+ssages.filter([32mm
+[37m => 
+m.replyMessage && 
+!m.userRe...
+         ???        
+                    
+       [32m^[0m
+
+
+[31mX [41;31m[[41
+;97mERROR[41;31m][
+0m [1mTS2339: 
+Property 'bookingPay
+mentBadgeClass' 
+does not exist on 
+type 'AdminDashboard
+Component'.[0m 
+[1m[35m[plugin ang
+ular-compiler][0m
+
+    src/app/pages/ad
+min-dashboard/admin-
+dashboard.component.
+html:188:70:
+[37m      188 ??? 
+...-badge" [ngClass]
+="[32mbookingPaymen
+tBadgeClass[37m(boo
+king.paymentSta...
+          ???       
+                [32
+m~~~~~~~~~~~~~~~~~~~
+~~~~~[0m
+
+  Error occurs in 
+the template of 
+component AdminDashb
+oardComponent.
+
+    src/app/pages/ad
+min-dashboard/admin-
+dashboard.component.
+ts:13:17:
+[37m      13 ???   
+  templateUrl: [32m
+'./admin-dashboard.c
+omponent.html'[37m,
+         ???        
+          [32m~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41
+;97mERROR[41;31m][
+0m [1mTS2339: 
+Property 'getCombine
+dPayments' does not 
+exist on type 'Admin
+DashboardComponent'.
+[0m 
+[1m[35m[plugin ang
+ular-compiler][0m
+
+    src/app/pages/ad
+min-dashboard/admin-
+dashboard.component.
+html:238:35:
+[37m      238 ??? 
+...                 
+@for (p of [32mgetC
+ombinedPayments[37m
+(); track p._id) {
+          ???       
+                    
+     [32m~~~~~~~~~~
+~~~~~~~~~[0m
+
+  Error occurs in 
+the template of 
+component AdminDashb
+oardComponent.
+
+    src/app/pages/ad
+min-dashboard/admin-
+dashboard.component.
+ts:13:17:
+[37m      13 ???   
+  templateUrl: [32m
+'./admin-dashboard.c
+omponent.html'[37m,
+         ???        
+          [32m~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41
+;97mERROR[41;31m][
+0m [1mTS2339: 
+Property 'paymentSta
+tusLabel' does not 
+exist on type 'Admin
+DashboardComponent'.
+[0m 
+[1m[35m[plugin ang
+ular-compiler][0m
+
+    src/app/pages/ad
+min-dashboard/admin-
+dashboard.component.
+html:243:36:
+[37m      243 ??? 
+...                 
+     [32mpaymentSta
+tusLabel[37m(p.stat
+us) }}</span></td>
+          ???       
+                   
+[32m~~~~~~~~~~~~~~~~
+~~[0m
+
+  Error occurs in 
+the template of 
+component AdminDashb
+oardComponent.
+
+    src/app/pages/ad
+min-dashboard/admin-
+dashboard.component.
+ts:13:17:
+[37m      13 ???   
+  templateUrl: [32m
+'./admin-dashboard.c
+omponent.html'[37m,
+         ???        
+          [32m~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41
+;97mERROR[41;31m][
+0m [1mTS2339: 
+Property 
+'isCompleted' does 
+not exist on type 'A
+dminDashboardCompone
+nt'.[0m 
+[1m[35m[plugin ang
+ular-compiler][0m
+
+    src/app/pages/ad
+min-dashboard/admin-
+dashboard.component.
+html:256:41:
+[37m      256 ???  
+                    
+               @if (
+[32misCompleted[37
+m(p)) {
+          ???       
+                    
+               
+[32m~~~~~~~~~~~[0m
+
+  Error occurs in 
+the template of 
+component AdminDashb
+oardComponent.
+
+    src/app/pages/ad
+min-dashboard/admin-
+dashboard.component.
+ts:13:17:
+[37m      13 ???   
+  templateUrl: [32m
+'./admin-dashboard.c
+omponent.html'[37m,
+         ???        
+          [32m~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41
+;97mERROR[41;31m][
+0m [1mTS2345: 
+Argument of type 
+'null' is not 
+assignable to 
+parameter of type 
+'string'.[0m 
+[1m[35m[plugin ang
+ular-compiler][0m
+
+    src/app/pages/ad
+min-dashboard/admin-
+dashboard.component.
+ts:840:28:
+[37m      840 ???  
+           seats: pa
+rseInt([32mthis.boo
+kingForm.seats[37m)
+,
+          ???       
+                    
+  [32m~~~~~~~~~~~~~
+~~~~~~~~~[0m
+
+[39m[22m

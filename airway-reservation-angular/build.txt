@@ -1,0 +1,42 @@
+[33m❯[39m Building...
+[32m✔[39m Building...
+Application bundle generation failed. [4.960 seconds] - 2026-02-24T11:19:38.793Z
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2769: No overload matches this call.
+  Overload 1 of 3, '(value: string): string', gave the following error.
+    Argument of type 'unknown[]' is not assignable to parameter of type 'string'.
+  Overload 2 of 3, '(value: null | undefined): null', gave the following error.
+    Argument of type 'unknown[]' is not assignable to parameter of type 'null | undefined'.
+  Overload 3 of 3, '(value: string | null | undefined): string | null', gave the following error.
+    Argument of type 'unknown[]' is not assignable to parameter of type 'string'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/flight-search/flight-search.component.html:95:55:
+[37m      95 │ ...              <h2>{{ flight.origin | [32mslice[37m:0:3 | uppercase }}</h2>
+         ╵                                         [32m~~~~~[0m
+
+  Error occurs in the template of component FlightSearchComponent.
+
+    src/app/pages/flight-search/flight-search.component.ts:12:17:
+[37m      12 │     templateUrl: [32m'./flight-search.component.html'[37m,
+         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2769: No overload matches this call.
+  Overload 1 of 3, '(value: string): string', gave the following error.
+    Argument of type 'unknown[]' is not assignable to parameter of type 'string'.
+  Overload 2 of 3, '(value: null | undefined): null', gave the following error.
+    Argument of type 'unknown[]' is not assignable to parameter of type 'null | undefined'.
+  Overload 3 of 3, '(value: string | null | undefined): string | null', gave the following error.
+    Argument of type 'unknown[]' is not assignable to parameter of type 'string'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/flight-search/flight-search.component.html:105:60:
+[37m      105 │ ...        <h2>{{ flight.destination | [32mslice[37m:0:3 | uppercase }}</h2>
+          ╵                                        [32m~~~~~[0m
+
+  Error occurs in the template of component FlightSearchComponent.
+
+    src/app/pages/flight-search/flight-search.component.ts:12:17:
+[37m      12 │     templateUrl: [32m'./flight-search.component.html'[37m,
+         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
